@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique de Vêtements</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #333;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            padding: 15px 20px;
+        }
+
+        nav a:hover {
+            background-color: #555;
+        }
+
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            width: 280px;
+            margin: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex: 1;
+        }
+
+        .product-info h3 {
+            margin: 0 0 10px;
+        }
+
+        .product-info p {
+            margin: 0 0 15px;
+            color: #888;
+        }
+
+        .product-info button {
+            padding: 10px;
+            width: 100%;
+            border: none;
+            background-color: #25d366;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .product-info button:hover {
+            background-color: #20b85c;
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .products-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ma Boutique de Vêtements</h1>
+    <p>Les tendances de la mode livrées chez vous</p>
+</header>
+
+<nav>
+    <a href="#home">Accueil</a>
+    <a href="#products">Produits</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="products" class="products-container">
+    <!-- Les produits seront ajoutés ici dynamiquement -->
+</section>
+
+<footer>
+    <p>&copy; 2025 Ma Boutique. Tous droits réservés.</p>
+</footer>
+
+<script>
+    const products = [
+        {
+            name: "T-shirt Oversize Noir",
+            price: "19.99€",
+            image: "daniel.jpg"
+        },
+        {
+            name: "Jean Slim Homme",
+            price: "39.99€",
+            image: "https://via.placeholder.com/280x280?text=Jean+Slim"
+        },
+        {
+            name: "Robe d'Été Femme",
+            price: "29.99€",
+            image: "https://via.placeholder.com/280x280?text=Robe+Été"
+        }
+    ];
+
+    const productContainer = document.querySelector('.products-container');
+    const whatsappNumber = '0694384337;'// Remplace par ton numéro WhatsApp au format international 
+
+    products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p>${product.price}</p>
+                <button onclick="orderViaWhatsApp('${product.name}', '${product.price}')">
+                    Commander via WhatsApp
+                </button>
+            </div>
+        `;
+        productContainer.appendChild(card);
+    });
+
+    function orderViaWhatsApp(productName, productPrice) {
+        const message = encodeURIComponent(`Bonjour, je souhaite acheter : ${productName} (${productPrice}). Est-il encore disponible ?`);
+        const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
